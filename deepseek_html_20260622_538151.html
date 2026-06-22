@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MetroFox — Информационный центр</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Arial', sans-serif;
+            background: #0a0e1a;
+            color: #e0e0e0;
+            min-height: 100vh;
+            padding: 20px;
+            background-image: 
+                radial-gradient(ellipse at 10% 20%, rgba(0, 100, 200, 0.05) 0%, transparent 60%),
+                radial-gradient(ellipse at 90% 80%, rgba(255, 100, 50, 0.05) 0%, transparent 60%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(16, 22, 42, 0.95);
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(20px);
+        }
+
+        /* ===== ХЕДЕР ===== */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 25px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid rgba(0, 150, 255, 0.12);
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ff6b35, #ff4433);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo span {
+            background: linear-gradient(135deg, #00aaff, #0088dd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .logo-icon {
+            -webkit-text-fill-color: initial;
+            font-size: 34px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .status-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-size: 13px;
+            background: rgba(0, 200, 100, 0.1);
+            color: #00cc88;
+            border: 1px solid rgba(0, 200, 100, 0.12);
+        }
+
+        .status-badge .dot {
+            width: 8px;
+            height: 8px;
+            background: #00cc88;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(0.8); }
+        }
+
+        .server-time {
+            font-size: 13px;
+            color: #8899bb;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 6px 16px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .server-badge {
+            font-size: 13px;
+            color: #ffaa44;
+            background: rgba(255, 170, 68, 0.08);
+            padding: 6px 16px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 170, 68, 0.1);
+            font-weight: 600;
+        }
+
+        /* ===== ЗАГОЛОВКИ ===== */
+        .page-title {
+            font-size: 26px;
+            font-weight: 700;
+            color: #ffaa44;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(255, 170, 68, 0.08);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .page-title .sub {
+            font-size: 14px;
+            font-weight: 400;
+            color: #7788aa;
+            margin-left: auto;
+        }
+
+        .section-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #66bbff;
+            margin: 35px 0 18px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(102, 187, 255, 0.12);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .section-title .icon {
+            font-size: 26px;
+        }
+
+        .sub-section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #66dd88;
+            margin: 25px 0 14px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .sub-section-title .badge {
+            font-size: 12px;
+            font-weight: 400;
+            color: #7788aa;
+            background: rgba(255, 255, 255, 0.04);
+            padding: 2px 14px;
+            border-radius: 12px;
+        }
+
+        /* ===== ИНСТРУКЦИИ ===== */
+        .instructions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .instruction-item {
+            background: rgba(0, 50, 100, 0.08);
+            padding: 14px 20px;
+            border-radius: 10px;
+            border-left: 3px solid #00aaff;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            transition: all 0.3s;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .instruction-item:hover {
+            background: rgba(0, 50, 100, 0.16);
+            border-left-color: #ff6b35;
+            transform: translateX(4px);
+        }
+
+        .instruction-item .num {
+            color: #00aaff;
+            font-weight: 700;
+            font-size: 13px;
+            min-width: 28px;
+            opacity: 0.7;
+        }
+
+        .instruction-item .text {
+            color: #c8d4e8;
+            font-size: 15px;
+        }
+
+        .instruction-item .link-icon {
+            margin-left: auto;
+            color: #7788aa;
+            font-size: 14px;
+            opacity: 0.5;
+        }
+
+        /* ===== ДЕТАЛЬНАЯ ИНСТРУКЦИЯ ===== */
+        .instruction-detail {
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: 14px;
+            padding: 25px 30px;
+            margin: 15px 0 20px 0;
+            border: 1px solid rgba(255, 170, 68, 0.08);
+        }
+
+        .instruction-detail .title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #ffaa44;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .instruction-detail .subtitle {
+            color: #8899bb;
+            font-size: 14px;
+            margin-bottom: 18px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .instruction-detail .step {
+            display: flex;
+            gap: 16px;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+            align-items: flex-start;
+        }
+
+        .instruction-detail .step:last-child {
+            border-bottom: none;
+        }
+
+        .instruction-detail .step-num {
+            min-width: 32px;
+            font-weight: 700;
+            color: #66bbff;
+            font-size: 15px;
+            background: rgba(0, 170, 255, 0.06);
+            padding: 2px 10px;
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        .instruction-detail .step-text {
+            color: #c8d4e8;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .instruction-detail .step-text .highlight {
+            color: #ffaa44;
+            font-weight: 600;
+        }
+
+        .instruction-detail .step-text .code {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 1px 10px;
+            border-radius: 4px;
+            font-family: 'Consolas', monospace;
+            color: #66bbff;
+            font-size: 14px;
+        }
+
+        /* ===== ЭКЗАМЕНЫ ===== */
+        .exam-block {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 14px;
+            padding: 22px 26px;
+            margin-bottom: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            transition: all 0.3s;
+        }
+
+        .exam-block:hover {
+            border-color: rgba(102, 221, 136, 0.08);
+        }
+
+        .exam-block .class-name {
+            font-size: 19px;
+            font-weight: 700;
+            color: #66dd88;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+
+        .exam-block .class-name .badge {
+            font-size: 12px;
+            font-weight: 400;
+            color: #88dd99;
+            background: rgba(102, 221, 136, 0.08);
+            padding: 2px 14px;
+            border-radius: 12px;
+            border: 1px solid rgba(102, 221, 136, 0.06);
+        }
+
+        .exam-block .note {
+            font-size: 14px;
+            color: #8899bb;
+            font-style: italic;
+            margin-bottom: 12px;
+            padding: 10px 16px;
+            background: rgba(255, 170, 68, 0.04);
+            border-radius: 8px;
+            border-left: 3px solid #ffaa44;
+        }
+
+        .exam-list {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2px;
+        }
+
+        .exam-list li {
+            padding: 6px 0 6px 30px;
+            position: relative;
+            color: #b8c8e0;
+            font-size: 14px;
+            line-height: 1.6;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+        }
+
+        .exam-list li:last-child {
+            border-bottom: none;
+        }
+
+        .exam-list li::before {
+            content: "▸";
+            position: absolute;
+            left: 6px;
+            color: #66dd88;
+            font-weight: 700;
+            opacity: 0.6;
+        }
+
+        /* ===== СВЕТОФОРЫ ===== */
+        .signal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 12px;
+            margin: 10px 0 15px 0;
+        }
+
+        .signal-item {
+            background: rgba(0, 0, 0, 0.25);
+            padding: 14px 18px;
+            border-radius: 10px;
+            border-left: 3px solid #ffaa44;
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+        }
+
+        .signal-item .signal-lights {
+            font-size: 20px;
+            min-width: 40px;
+            text-align: center;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .signal-item .signal-desc {
+            color: #c8d4e8;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .signal-item .signal-desc .highlight {
+            color: #ffaa44;
+            font-weight: 600;
+        }
+
+        /* ===== ИНФО-БЛОКИ ===== */
+        .info-block {
+            background: rgba(0, 0, 0, 0.12);
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin: 12px 0 18px 0;
+            border-left: 3px solid #66bbff;
+        }
+
+        .info-block.warning {
+            border-left-color: #ffaa44;
+            background: rgba(255, 170, 68, 0.04);
+        }
+
+        .info-block.success {
+            border-left-color: #66dd88;
+            background: rgba(102, 221, 136, 0.04);
+        }
+
+        .info-block h4 {
+            color: #ffaa44;
+            font-size: 15px;
+            margin-bottom: 6px;
+        }
+
+        .info-block p, .info-block li {
+            color: #b8c8e0;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .info-block ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 6px;
+        }
+
+        .info-block ul li {
+            padding: 3px 0 3px 22px;
+            position: relative;
+        }
+
+        .info-block ul li::before {
+            content: "•";
+            position: absolute;
+            left: 4px;
+            color: #66bbff;
+        }
+
+        /* ===== СТАТИСТИКА ===== */
+        .stats-mini {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+            margin: 15px 0 25px 0;
+        }
+
+        .stat-mini {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 12px 16px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .stat-mini .num {
+            font-size: 24px;
+            font-weight: 700;
+            color: #66bbff;
+        }
+
+        .stat-mini .label {
+            font-size: 11px;
+            color: #7788aa;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 2px;
+        }
+
+        /* ===== АДАПТИВНОСТЬ ===== */
+        @media (max-width: 768px) {
+            .container { padding: 18px; }
+            .logo { font-size: 26px; }
+            .page-title { font-size: 20px; flex-direction: column; align-items: flex-start; }
+            .page-title .sub { margin-left: 0; }
+            .section-title { font-size: 18px; }
+            .exam-block { padding: 16px 18px; }
+            .instructions-grid { grid-template-columns: 1fr; }
+            .signal-grid { grid-template-columns: 1fr; }
+            .header { flex-direction: column; align-items: flex-start; }
+            .header-right { width: 100%; flex-wrap: wrap; }
+            .stats-mini { grid-template-columns: repeat(2, 1fr); }
+            .instruction-detail { padding: 16px; }
+            .instruction-detail .step { flex-direction: column; gap: 4px; }
+        }
+
+        @media (max-width: 480px) {
+            .container { padding: 12px; }
+            .stats-mini { grid-template-columns: 1fr; }
+            .exam-list li { font-size: 13px; }
+            .signal-item { flex-direction: column; align-items: flex-start; }
+        }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.2); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb { background: rgba(0, 170, 255, 0.2); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(0, 170, 255, 0.35); }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- ===== ХЕДЕР ===== -->
+    <header class="header">
+        <div class="logo">
+            <span class="logo-icon">🦊</span>
+            Metro<span>Fox</span>
+        </div>
+        <div class="header-right">
+            <div class="server-badge">🟢 Сервер MetroFox</div>
+            <div class="status-badge">
+                <span class="dot"></span>
+                Информационный центр
+            </div>
+            <div class="server-time">📅 Актуально на 2026 год</div>
+        </div>
+    </header>
+
+    <!-- ===== ЗАГОЛОВОК СТРАНИЦЫ ===== -->
+    <div class="page-title">
+        📚 Полезная информация для игроков
+        <span class="sub">Добро пожаловать на сервер MetroFox!</span>
+    </div>
+
+    <!-- ===== КРАТКАЯ СТАТИСТИКА ===== -->
+    <div class="stats-mini">
+        <div class="stat-mini"><div class="num">5</div><div class="label">Инструкций по запуску</div></div>
+        <div class="stat-mini"><div class="num">5</div><div class="label">Классов квалификации</div></div>
+        <div class="stat-mini"><div class="num">60+</div><div class="label">Требований к экзаменам</div></div>
+        <div class="stat-mini"><div class="num">20+</div><div class="label">Показаний светофоров</div></div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- РАЗДЕЛ: ИНСТРУКЦИИ ПО ЗАПУСКУ СОСТАВОВ -->
+    <!-- ============================================================ -->
+    <div class="section-title">
+        <span class="icon">🚆</span> Инструкции по запуску составов
+    </div>
+
+    <div class="instructions-grid">
+        <a href="#instruction-81-722" class="instruction-item" onclick="showInstruction('81-722')">
+            <span class="num">01</span>
+            <span class="text">Инструкция по запуску 81-722 (Юбилейный)</span>
+            <span class="link-icon">📄</span>
+        </a>
+        <a href="#instruction-81-717" class="instruction-item" onclick="showInstruction('81-717')">
+            <span class="num">02</span>
+            <span class="text">Инструкция по запуску 81-717 (Номерной)</span>
+            <span class="link-icon">📄</span>
+        </a>
+        <a href="#instruction-81-720" class="instruction-item" onclick="showInstruction('81-720')">
+            <span class="num">03</span>
+            <span class="text">Инструкция по запуску 81-720 (Яуза)</span>
+            <span class="link-icon">📄</span>
+        </a>
+        <a href="#instruction-ezh3" class="instruction-item" onclick="showInstruction('ezh3')">
+            <span class="num">04</span>
+            <span class="text">Инструкция по запуску Еж-3</span>
+            <span class="link-icon">📄</span>
+        </a>
+        <a href="#instruction-81-718" class="instruction-item" onclick="showInstruction('81-718')">
+            <span class="num">05</span>
+            <span class="text">Инструкция по запуску 81-718</span>
+            <span class="link-icon">📄</span>
+        </a>
+    </div>
+
+    <!-- ===== ДЕТАЛЬНАЯ ИНСТРУКЦИЯ 81-722 ===== -->
+    <div id="instruction-81-722" class="instruction-detail">
+        <div class="title">
+            🚆 Инструкция по запуску 81-722 (Юбилейный)
+            <span style="font-size:14px;font-weight:400;color:#7788aa;margin-left:auto;">
+                <a href="https://metrostroi.net/info/start-81-722" target="_blank" style="color:#66bbff;text-decoration:none;">Оригинал ↗</a>
+            </span>
+        </div>
+        <div class="subtitle">Инструкция предназначена для игроков начального уровня.</div>
+
+        <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-text">В <span class="highlight">"Спавнер поездов"</span> выбрать <span class="highlight">81-722</span> и выставить настройки, которые отмечены красным маркером. После нажать <span class="highlight">"Готово"</span> и заспавнить состав.</div>
+        </div>
+
+        <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-text">Перейти в <span class="highlight">хвостовую кабину</span> и переключить тумблера <span class="highlight">"Освещение салона"</span> в положение <span class="code">ВКЛ</span>, <span class="highlight">"Вентиляция салона"</span> в положение <span class="code">АВТ</span>.</div>
+        </div>
+
+        <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-text">Если на линии имеются станции закрытого типа — переключить тумблер <span class="highlight">"СОСД"</span> в положение <span class="code">1</span>. После этого должна загореться белая лампа <span class="highlight">"СОСД"</span>. <span style="color:#8899bb;font-size:13px;">(Включается в одной любой кабине)</span></div>
+        </div>
+
+        <div class="step">
+            <div class="step-num">4</div>
+            <div class="step-text">По желанию (не обязательно) включить тумблер <span class="highlight">"АЛС"</span>.</div>
+        </div>
+
+        <div class="step">
+            <div class="step-num">5</div>
+            <div class="step-text">Переключить тумблера <span class="highlight">"Направление движения"</span> в положение <span class="code">В</span>, <span class="highlight">"Компрессоры"</span> в положение <span class="code">АВТ</span>.</div>
+        </div>
+
+        <div class="step">
+            <div class="step-num">6</div>
+            <div class="step-text">Перейти в <span class="highlight">головную кабину</span> и переключить тумблера <span class="highlight">"Освещение салона"</span> в положение <span class="code">ВКЛ</span>, <span class="highlight">"Вентиляция салона"</span> в положение <span class="code">АВТ</span>.</div>
+        </div>
+
+        <div class="step">
+            <div class="step-num">7</div>
+            <div class="step-text">Переключить тумблера <span class="highlight">"Направление движения"</span> в положение <span class="code">В</span>, <span class="highlight">"Компрессоры"</span> в положение <span class="code">АВТ</span>.</div>
+        </div>
+
+        <div class="step">
+            <div class="step-num">8</div>
+            <div class="step-text">Включить тумблера <span class="highlight">"АРС"</span>, <span class="highlight">"АЛС"</span>. Проконтролировать работу звонка. Дать отмену на команду торможения от <span class="highlight">"АРС"</span> нажатием на <span class="code">педаль бдительности (пробел)</span> или <span class="code">кнопку безопасности (shift+пробел)</span>.</div>
+        </div>
+
+        <div class="step">
+            <div class="step-num">9</div>
+            <div class="step-text">На основном экране выбрать пункт <span class="highlight">"№ марш. стан. маш."</span>.</div>
+        </div>
+
+        <div class="step">
+            <div class="step-num">10</div>
+            <div class="step-text">Выбрать пункт <span class="highlight">"АКТИВИРОВАТЬ КАБИНУ"</span> и нажать <span class="code">ОК</span>.</div>
+        </div>
+
+        <div class="step" style="border-bottom: none; padding-top: 16px; border-top: 2px solid rgba(102, 221, 136, 0.15);">
+            <div class="step-num" style="background: rgba(102, 221, 136, 0.1); color: #66dd88;">✅</div>
+            <div class="step-text" style="font-weight: 600; color: #66dd88; font-size: 16px;">Состав готов к работе!</div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- РАЗДЕЛ: ЭКЗАМЕНЫ -->
+    <!-- ============================================================ -->
+    <div class="section-title">
+        <span class="icon">🎯</span> Информация и рекомендации для сдачи экзаменов на классы
+    </div>
+
+    <!-- ===== ПРАКТИЧЕСКАЯ ЧАСТЬ ===== -->
+    <div class="sub-section-title">
+        📋 Информация по практической части экзаменов
+        <span class="badge">Общие положения</span>
+    </div>
+
+    <div class="info-block warning">
+        <h4>📌 Местная инструкция о порядке приёма практических навыков</h4>
+        <p>С целью рационального использования времени сдачи экзамена кандидаты на повышение класса квалификации обязаны быть подготовлены теоретически и практически в объёме местной инструкции.</p>
+    </div>
+
+    <!-- ===== БАЗОВЫЙ КЛАСС ===== -->
+    <div class="exam-block">
+        <div class="class-name">
+            🟢 Без класса (базовый)
+            <span class="badge">6 требований</span>
+        </div>
+        <div class="note">Начальный уровень — проверка базовых навыков управления</div>
+        <ul class="exam-list">
+            <li>Торможение на станции (пневматическим или электродинамическим тормозом)</li>
+            <li>Контроль скорости по показаниям АЛС на пульте</li>
+            <li>Движение "по удалению" (остановки под запрещающие)</li>
+            <li>Выполнение перезапуска аппаратуры АЛС-АРС</li>
+            <li>Самооборот</li>
+            <li>Подготовка маршрута следования, построение маршрута</li>
+        </ul>
+    </div>
+
+    <!-- ===== 3 КЛАСС ===== -->
+    <div class="exam-block">
+        <div class="class-name">
+            🟡 3 класс квалификации
+            <span class="badge">10 требований</span>
+        </div>
+        <div class="note">Допускается приём экзамена на линиях, где основными средствами сигнализации является автоблокировка с автостопами и защитными участками, так и АЛС-АРС</div>
+        <ul class="exam-list">
+            <li>Хорошее знание постоянных сигналов</li>
+            <li>При переговорах с ДЦХ придерживаться регламента</li>
+            <li>Сокращённая приёмка подвижного состава</li>
+            <li>Выезд из депо и работа на линии</li>
+            <li>Соблюдение скоростных режимов</li>
+            <li>Знание порядка проследования светофоров с запрещающим показанием, а также что даёт право на их проследование</li>
+            <li>Выход из случаев неисправностей дверного оборудования</li>
+            <li>Выход из случаев неисправностей АЛС-АРС и режимов дальнейшего следования на линиях с различными средствами сигнализации</li>
+            <li>Порядок перехода на резервное управление</li>
+            <li>Умение пользоваться пневматическим тормозом</li>
+        </ul>
+    </div>
+
+    <!-- ===== 2 КЛАСС ===== -->
+    <div class="exam-block">
+        <div class="class-name">
+            🟠 2 класс квалификации
+            <span class="badge">14 требований</span>
+        </div>
+        <div class="note">Приёмка экзамена производится на линиях, где основным средством сигнализации является АЛС-АРС</div>
+        <ul class="exam-list">
+            <li>Хорошее знание ИСИ, ПТЭ, ИДП</li>
+            <li>Полная приёмка состава на линии</li>
+            <li>Соблюдение регламента переговоров с ДЦХ</li>
+            <li>Проверка наката/свободности хода при отправлении с начальной станции</li>
+            <li>Проверка пневматических тормозов на эффективность в движении с последующей проверкой наката/свободности хода</li>
+            <li>Соблюдение скоростных режимов</li>
+            <li>Знание порядка проследования светофоров с запрещающим показанием, а также что даёт право на их проследование</li>
+            <li>Порядок перехода на резервное управление как с включённой, так и отключённой системой АЛС-АРС и порядок дальнейшего следования</li>
+            <li>Выход из случаев неисправности дверного оборудования</li>
+            <li>Приведение кабины управления в нерабочее положение</li>
+            <li>Выход из случаев неисправности АЛС-АРС</li>
+            <li>Выход из случаев потери управления поездом</li>
+            <li>Порядок следования резервом</li>
+            <li>Выход из случаев неисправности – несбор схемы на 1 вагоне</li>
+        </ul>
+    </div>
+
+    <!-- ===== 1 КЛАСС ===== -->
+    <div class="exam-block">
+        <div class="class-name">
+            🔴 1 класс квалификации
+            <span class="badge">23 требования</span>
+        </div>
+        <div class="note">Допускается приём экзамена на линиях, где основными средствами сигнализации является автоблокировка с автостопами и защитными участками, так и АЛС-АРС</div>
+        <ul class="exam-list">
+            <li>Хорошее знание ИСИ, ПТЭ, ИДП</li>
+            <li>Маневровые передвижения на парковых путях</li>
+            <li>Полная приёмка состава в депо</li>
+            <li>Выезд из депо и работа на линии</li>
+            <li>Соблюдение регламента переговоров с ДЦХ</li>
+            <li>Проверка наката/свободности хода при отправлении с начальной станции</li>
+            <li>Проверка пневматических тормозов на эффективность в движении с последующей проверкой наката/свободности хода</li>
+            <li>Выход из случаев неисправности: самоход всего состава</li>
+            <li>Соблюдение скоростных режимов</li>
+            <li>Знание порядка проследования светофоров с запрещающим показанием, а также что даёт право на их проследование</li>
+            <li>Порядок перехода на резервное управление как с включённой, так и отключённой системой АЛС-АРС и порядок дальнейшего следования</li>
+            <li>Выход из случаев неисправности дверного оборудования</li>
+            <li>Приведение кабины управления в нерабочее положение</li>
+            <li>Выход из случаев неисправности АЛС-АРС</li>
+            <li>Выход из случаев потери управления поездом</li>
+            <li>Порядок следования резервом</li>
+            <li>Выход из случаев неисправности: несбор схемы на 1 вагоне</li>
+            <li>Выход из случаев: утечка из тормозной магистрали</li>
+            <li>Выход из случаев неисправности: снятие высокого напряжения</li>
+            <li>Возврат состава на станцию в неправильном направлении</li>
+            <
